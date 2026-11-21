@@ -22,6 +22,7 @@ import {
   Lock,
   Zap,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import {
   PieChart,
@@ -63,6 +64,8 @@ export interface AuditResult {
   auditName: string;
   framework: string;
   timestamp: string;
+  questionnaireVersion?: string;
+  runId?: string;
   overallScore: number;
   complianceLevel: string;
   summary: string;
@@ -75,6 +78,8 @@ export interface AuditResult {
     findings: string;
     evidence: string;
     recommendation: string;
+    weight?: number;
+    contribution?: number;
   }[];
   distribution: { severity: Severity; status: string; count: number; count_status: number }[];
   quickWins: string[];
@@ -90,12 +95,18 @@ export interface AuditResult {
     mitigation: string;
     linkedControls: string[];
   }[];
+  // P0.1: motor explícito
+  engine?: "llm" | "rules";
+  engineProvider?: string;
+  engineModel?: string;
+  engineReason?: string;
+  durationMs?: number;
 }
 
 const STATUS_META: Record<string, { label: string; color: string; icon: typeof CheckCircle2 }> = {
-  compliant: { label: "Cumple", color: "oklch(0.65 0.15 155)", icon: CheckCircle2 },
-  partial: { label: "Parcial", color: "oklch(0.75 0.15 75)", icon: AlertCircle },
-  non_compliant: { label: "No cumple", color: "oklch(0.60 0.22 25)", icon: XCircle },
+  compliant: { label: "Madurez alta", color: "oklch(0.65 0.15 155)", icon: CheckCircle2 },
+  partial: { label: "Madurez parcial", color: "oklch(0.75 0.15 75)", icon: AlertCircle },
+  non_compliant: { label: "Brecha identificada", color: "oklch(0.60 0.22 25)", icon: XCircle },
   not_applicable: { label: "No aplica", color: "oklch(0.65 0.02 230)", icon: Shield },
 };
 
@@ -218,6 +229,48 @@ export function ResultsDashboard({
       {/* Body */}
       <ScrollArea className="flex-1">
         <div className="max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
+          {/* P0.1: Banner de motor explícito cuando engine === "rules" */}
+          {result.engine === "rules" && (
+            <div
+              role="alert"
+              aria-live="polite"
+              className="bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 rounded-r-lg p-4 flex items-start gap-3"
+            >
+              <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+              <div className="flex-1 min-w-0">
+                <h3 className="font-semibold text-amber-900 dark:text-amber-200 text-sm">
+                  Resultados generados por motor de reglas, sin IA
+                </h3>
+                <p className="text-xs text-amber-800 dark:text-amber-300 mt-1 leading-relaxed">
+                  {result.engineReason ||
+                    "No se ha configurado un proveedor de LLM (LLM_API_KEY). Los resultados son heurísticos y no constituyen una evaluación personalizada con IA."}
+                </p>
+                <p className="text-xs text-amber-700 dark:text-amber-400 mt-2">
+                  Esta autoevaluación no es una auditoría independiente ni un dictamen de cumplimiento.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* P0.1: Info del motor cuando engine === "llm" */}
+          {result.engine === "llm" && (
+            <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-lg px-4 py-2 flex items-center gap-2 text-xs text-blue-800 dark:text-blue-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>
+                Evaluación generada con IA ·{" "}
+                <span className="font-mono">
+                  {result.engineProvider || "unknown"}/{result.engineModel || "unknown"}
+                </span>
+                {result.durationMs ? ` · ${result.durationMs}ms` : ""}
+              </span>
+              {result.runId && (
+                <span className="font-mono text-blue-600 dark:text-blue-400 ml-auto">
+                  {result.runId}
+                </span>
+              )}
+            </div>
+          )}
+
           {/* KPIs row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <Card className="shadow-premium border-border">
@@ -229,7 +282,7 @@ export function ResultsDashboard({
             </Card>
             <Card className="shadow-premium border-border">
               <CardContent className="pt-6">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Cumplen</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Madurez alta</div>
                 <div className="text-3xl font-bold text-emerald-700">
                   {result.items.filter((it) => it.status === "compliant").length}
                 </div>
@@ -238,7 +291,7 @@ export function ResultsDashboard({
             </Card>
             <Card className="shadow-premium border-border">
               <CardContent className="pt-6">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">No cumplen</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Brechas</div>
                 <div className="text-3xl font-bold text-red-700">
                   {result.items.filter((it) => it.status === "non_compliant").length}
                 </div>
@@ -247,7 +300,7 @@ export function ResultsDashboard({
             </Card>
             <Card className="shadow-premium border-border">
               <CardContent className="pt-6">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Críticos</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Críticas</div>
                 <div className="text-3xl font-bold text-red-700">
                   {result.items.filter((it) => it.severity === "critico" && it.status !== "compliant").length}
                 </div>
@@ -350,9 +403,9 @@ export function ResultsDashboard({
                         }}
                       />
                       <Legend wrapperStyle={{ fontSize: "10px" }} />
-                      <Bar dataKey="cumplen" stackId="a" name="Cumplen" fill="oklch(0.65 0.15 155)" radius={[0, 0, 0, 0]} />
+                      <Bar dataKey="cumplen" stackId="a" name="Madurez alta" fill="oklch(0.65 0.15 155)" radius={[0, 0, 0, 0]} />
                       <Bar dataKey="parciales" stackId="a" name="Parcial" fill="oklch(0.75 0.15 75)" radius={[0, 0, 0, 0]} />
-                      <Bar dataKey="noCumplen" stackId="a" name="No cumplen" fill="oklch(0.60 0.22 25)" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="noCumplen" stackId="a" name="Brechas" fill="oklch(0.60 0.22 25)" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -432,7 +485,11 @@ export function ResultsDashboard({
                   Escenarios de Ataque Posibles
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  {result.attackScenarios.length} escenarios generados por IA basados en las brechas detectadas · vectores concretos que un atacante podría explotar
+                  {result.attackScenarios.length} escenarios{" "}
+                  {result.engine === "llm"
+                    ? "generados por IA basados en las brechas detectadas"
+                    : "generados por motor de reglas basados en controles críticos no cumplidos"}{" "}
+                  · vectores concretos que un atacante podría explotar
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-4 space-y-3">

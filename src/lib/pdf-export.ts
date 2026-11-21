@@ -34,17 +34,23 @@ const TRANSLATIONS: Record<Lang, {
   page: string;
   of: string;
   poweredBy: string;
+  disclaimer: string;
+  coverLegend: string;
+  engineLabel: string;
+  engineRules: string;
+  runIdLabel: string;
+  questionnaireVersionLabel: string;
   statusLabels: Record<string, string>;
   severityLabels: Record<Severity, string>;
   levelLabels: Record<string, string>;
 }> = {
   es: {
-    title: "Informe de Auditoría de IA",
+    title: "Informe de Autoevaluación de IA",
     subtitle: "CyberCheck · Plataforma de Auditoría de Inteligencia Artificial",
     generated: "Generado el",
     framework: "Marco de referencia",
     overallScore: "Puntuación global",
-    complianceLevel: "Nivel de cumplimiento",
+    complianceLevel: "Nivel de madurez",
     summary: "Resumen ejecutivo",
     criticalActions: "Acciones críticas (7 días)",
     quickWins: "Quick wins (30 días)",
@@ -59,17 +65,23 @@ const TRANSLATIONS: Record<Lang, {
     attackImpact: { critico: "Impacto crítico", alto: "Impacto alto", medio: "Impacto medio", bajo: "Impacto bajo" },
     controlsDetail: "Detalle de controles auditados",
     severity: "Severidad",
-    status: "Estado",
+    status: "Estado de madurez",
     findings: "Hallazgos",
     recommendation: "Recomendación",
     evidence: "Evidencia",
     page: "Página",
     of: "de",
-    poweredBy: "Generado con CyberCheck · ciberseguridad con libertad y eficiencia",
+    poweredBy: "Generado con CyberCheck",
+    disclaimer: "Autoevaluación de madurez. No es auditoría independiente ni dictamen de cumplimiento.",
+    coverLegend: "AUTOEVALUACIÓN DE MADUREZ · No es una auditoría independiente ni un dictamen de cumplimiento.",
+    engineLabel: "Motor de evaluación",
+    engineRules: "Reglas determinísticas (sin IA)",
+    runIdLabel: "ID de corrida",
+    questionnaireVersionLabel: "Versión del cuestionario",
     statusLabels: {
-      compliant: "Cumple",
-      partial: "Parcial",
-      non_compliant: "No cumple",
+      compliant: "Madurez alta",
+      partial: "Madurez parcial",
+      non_compliant: "Brecha identificada",
       not_applicable: "No aplica",
     },
     severityLabels: {
@@ -80,19 +92,23 @@ const TRANSLATIONS: Record<Lang, {
       informativo: "Informativo",
     },
     levelLabels: {
-      Robusto: "Robusto",
-      Adecuado: "Adecuado",
-      Insuficiente: "Insuficiente",
-      Crítico: "Crítico",
+      Robusto: "Madurez robusta",
+      Adecuado: "Madurez adecuada",
+      Insuficiente: "Madurez insuficiente",
+      Crítico: "Madurez crítica",
+      "Madurez robusta": "Madurez robusta",
+      "Madurez adecuada": "Madurez adecuada",
+      "Madurez insuficiente": "Madurez insuficiente",
+      "Madurez crítica": "Madurez crítica",
     },
   },
   en: {
-    title: "AI Audit Report",
+    title: "AI Self-Assessment Report",
     subtitle: "CyberCheck · AI Auditing Platform",
     generated: "Generated on",
     framework: "Framework",
     overallScore: "Overall score",
-    complianceLevel: "Compliance level",
+    complianceLevel: "Maturity level",
     summary: "Executive summary",
     criticalActions: "Critical actions (7 days)",
     quickWins: "Quick wins (30 days)",
@@ -107,17 +123,23 @@ const TRANSLATIONS: Record<Lang, {
     attackImpact: { critico: "Critical impact", alto: "High impact", medio: "Medium impact", bajo: "Low impact" },
     controlsDetail: "Audited controls detail",
     severity: "Severity",
-    status: "Status",
+    status: "Maturity status",
     findings: "Findings",
     recommendation: "Recommendation",
     evidence: "Evidence",
     page: "Page",
     of: "of",
-    poweredBy: "Generated with CyberCheck · cybersecurity with freedom and efficiency",
+    poweredBy: "Generated with CyberCheck",
+    disclaimer: "Self-assessment of maturity. Not an independent audit nor a compliance opinion.",
+    coverLegend: "SELF-ASSESSMENT OF MATURITY · Not an independent audit nor a compliance opinion.",
+    engineLabel: "Evaluation engine",
+    engineRules: "Deterministic rules (no AI)",
+    runIdLabel: "Run ID",
+    questionnaireVersionLabel: "Questionnaire version",
     statusLabels: {
-      compliant: "Compliant",
-      partial: "Partial",
-      non_compliant: "Non-compliant",
+      compliant: "High maturity",
+      partial: "Partial maturity",
+      non_compliant: "Gap identified",
       not_applicable: "Not applicable",
     },
     severityLabels: {
@@ -128,19 +150,23 @@ const TRANSLATIONS: Record<Lang, {
       informativo: "Informational",
     },
     levelLabels: {
-      Robusto: "Robust",
-      Adecuado: "Adequate",
-      Insuficiente: "Insufficient",
-      Crítico: "Critical",
+      Robusto: "Robust maturity",
+      Adecuado: "Adequate maturity",
+      Insuficiente: "Insufficient maturity",
+      Crítico: "Critical maturity",
+      "Madurez robusta": "Robust maturity",
+      "Madurez adecuada": "Adequate maturity",
+      "Madurez insuficiente": "Insufficient maturity",
+      "Madurez crítica": "Critical maturity",
     },
   },
   pt: {
-    title: "Relatório de Auditoria de IA",
+    title: "Relatório de Autoavaliação de IA",
     subtitle: "CyberCheck · Plataforma de Auditoria de Inteligência Artificial",
     generated: "Gerado em",
     framework: "Framework",
     overallScore: "Pontuação global",
-    complianceLevel: "Nível de conformidade",
+    complianceLevel: "Nível de maturidade",
     summary: "Resumo executivo",
     criticalActions: "Ações críticas (7 dias)",
     quickWins: "Quick wins (30 dias)",
@@ -155,17 +181,23 @@ const TRANSLATIONS: Record<Lang, {
     attackImpact: { critico: "Impacto crítico", alto: "Impacto alto", medio: "Impacto médio", baixa: "Impacto baixo" },
     controlsDetail: "Detalhe dos controles auditados",
     severity: "Severidade",
-    status: "Status",
+    status: "Estado de maturidade",
     findings: "Constatações",
     recommendation: "Recomendação",
     evidence: "Evidência",
     page: "Página",
     of: "de",
-    poweredBy: "Gerado com CyberCheck · cibersegurança com liberdade e eficiência",
+    poweredBy: "Gerado com CyberCheck",
+    disclaimer: "Autoavaliação de maturidade. Não é auditoria independente nem opinião de conformidade.",
+    coverLegend: "AUTOAVALIAÇÃO DE MATURIDADE · Não é auditoria independente nem opinião de conformidade.",
+    engineLabel: "Motor de avaliação",
+    engineRules: "Regras determinísticas (sem IA)",
+    runIdLabel: "ID da execução",
+    questionnaireVersionLabel: "Versão do questionário",
     statusLabels: {
-      compliant: "Conforme",
-      partial: "Parcial",
-      non_compliant: "Não conforme",
+      compliant: "Maturidade alta",
+      partial: "Maturidade parcial",
+      non_compliant: "Brecha identificada",
       not_applicable: "Não aplicável",
     },
     severityLabels: {
@@ -176,10 +208,14 @@ const TRANSLATIONS: Record<Lang, {
       informativo: "Informativo",
     },
     levelLabels: {
-      Robusto: "Robusto",
-      Adecuado: "Adequado",
-      Insuficiente: "Insuficiente",
-      Crítico: "Crítico",
+      Robusto: "Maturidade robusta",
+      Adecuado: "Maturidade adequada",
+      Insuficiente: "Maturidade insuficiente",
+      Crítico: "Maturidade crítica",
+      "Madurez robusta": "Maturidade robusta",
+      "Madurez adecuada": "Maturidade adequada",
+      "Madurez insuficiente": "Maturidade insuficiente",
+      "Madurez crítica": "Maturidade crítica",
     },
   },
 };
@@ -246,6 +282,15 @@ export async function exportAuditPDF(result: AuditResult, lang: Lang = "es") {
       { align: "center" }
     );
     doc.text(t.poweredBy, margin, pageHeight - 15);
+    // P2.10: Disclaimer legal permanente
+    doc.setFontSize(6.5);
+    doc.setTextColor(180, 80, 80);
+    doc.text(
+      t.disclaimer,
+      pageWidth - margin,
+      pageHeight - 15,
+      { align: "right", maxWidth: pageWidth - 200 }
+    );
   };
 
   // Header — gradient-like band
@@ -272,6 +317,27 @@ export async function exportAuditPDF(result: AuditResult, lang: Lang = "es") {
   doc.text(`${t.generated}: ${dateStr}`, pageWidth - margin, 38, { align: "right" });
   doc.text(`${t.framework}: ${result.framework}`, pageWidth - margin, 50, { align: "right" });
 
+  // P0.1: Información del motor + runId en portada
+  if (result.engine || result.runId || result.questionnaireVersion) {
+    doc.setFontSize(7);
+    doc.setTextColor(180, 200, 220);
+    let metaY = 62;
+    if (result.engine) {
+      const engineLabel = result.engine === "llm"
+        ? `IA (${result.engineProvider || "?"}/${result.engineModel || "?"})`
+        : t.engineRules;
+      doc.text(`${t.engineLabel}: ${engineLabel}`, pageWidth - margin, metaY, { align: "right" });
+      metaY += 9;
+    }
+    if (result.runId) {
+      doc.text(`${t.runIdLabel}: ${result.runId}`, pageWidth - margin, metaY, { align: "right" });
+      metaY += 9;
+    }
+    if (result.questionnaireVersion) {
+      doc.text(`${t.questionnaireVersionLabel}: ${result.questionnaireVersion}`, pageWidth - margin, metaY, { align: "right" });
+    }
+  }
+
   y = 100;
 
   // Audit name
@@ -281,6 +347,18 @@ export async function exportAuditPDF(result: AuditResult, lang: Lang = "es") {
   const auditNameLines = doc.splitTextToSize(result.auditName, contentWidth);
   doc.text(auditNameLines, margin, y);
   y += auditNameLines.length * 18 + 8;
+
+  // P1.4: Leyenda fija de autoevaluación (debajo del título)
+  doc.setFillColor(254, 243, 199);
+  doc.rect(margin, y - 4, contentWidth, 18, "F");
+  doc.setFontSize(7);
+  doc.setTextColor(146, 64, 14);
+  doc.setFont("helvetica", "bold");
+  const legendLines = doc.splitTextToSize(`⚠ ${t.coverLegend}`, contentWidth - 12);
+  legendLines.forEach((line: string, idx: number) => {
+    doc.text(line, margin + 6, y + 6 + idx * 9);
+  });
+  y += legendLines.length * 9 + 8;
 
   // Score block — colored band based on level
   const levelColors: Record<string, [number, number, number]> = {

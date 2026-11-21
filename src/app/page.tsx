@@ -142,6 +142,9 @@ export default function Home() {
   }, [activeRegion]);
 
   const totalAudits = ALL_AUDITS.length;
+  const TOTAL_CONTROLS = ALL_AUDITS.reduce((sum, a) => sum + a.checklist.length, 0);
+  const totalInternational = AUDITS.find((g) => g.id === "internacional")?.audits.length ?? 0;
+  const totalChile = AUDITS.find((g) => g.id === "chile")?.audits.length ?? 0;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -481,9 +484,9 @@ export default function Home() {
           <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { icon: Globe, label: "Marcos internacionales", value: "6", desc: "NIST AI RMF, ISO 42001, AI Act UE, OECD, UNESCO" },
-                { icon: Flag, label: "Leyes chilenas", value: "4", desc: "Ley 19.628, Ley 19.223, Ley 21.459, marco en discusión" },
-                { icon: TrendingUp, label: "Controles evaluados", value: "70+", desc: "Checklists accionables por auditoría" },
+                { icon: Globe, label: "Marcos internacionales", value: String(totalInternational), desc: "NIST AI RMF, ISO 42001, AI Act UE, OECD, UNESCO" },
+                { icon: Flag, label: "Leyes chilenas", value: String(totalChile), desc: "Ley 19.628, Ley 21.459, Ley 21.663, Ley 21.713, SERNAC, Redes Sociales" },
+                { icon: TrendingUp, label: "Controles evaluados", value: String(TOTAL_CONTROLS), desc: "Checklists accionables por auditoría" },
                 { icon: Lock, label: "Idiomas de export", value: "3", desc: "Español, English, Português" },
               ].map((stat, i) => {
                 const Icon = stat.icon;
