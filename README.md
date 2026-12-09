@@ -119,6 +119,43 @@ bun run dev
 
 Abrir `http://localhost:3000` en el navegador.
 
+### Deploy en Vercel
+
+El repo está pre-configurado para Vercel (Next.js standalone). Para conectar y desplegar:
+
+1. Entra a https://vercel.com/new
+2. Importa el repo `teleco725-lgtm/cybercheck`
+3. Framework Preset: **Next.js** (se detecta automáticamente)
+4. Environment Variables (ver abajo)
+5. Deploy → URL pública en ~2 minutos
+
+### Variables de entorno para producción
+
+Copia estas variables en **Vercel → Settings → Environment Variables**:
+
+| Variable | Valor | Obligatoria | Descripción |
+|----------|-------|-------------|-------------|
+| `DATABASE_URL` | `file:./db/cybercheck.db` | ✅ Sí | SQLite local (para persistencia real usar Vercel Postgres) |
+| `LLM_API_KEY` | `sk-tu-key-openai` | ⚠️ Recomendada | Habilita IA real. Sin esto, degrada a motor de reglas (declarado) |
+| `LLM_MODEL` | `gpt-4o-mini` | Solo si `LLM_API_KEY` | Modelo a usar |
+| `LLM_BASE_URL` | `https://api.openai.com/v1` | Solo si `LLM_API_KEY` | Cualquier proveedor OpenAI-compatible (OpenAI, OpenRouter, Groq, Ollama) |
+| `LLM_PROVIDER` | `openai` | Solo si `LLM_API_KEY` | Etiqueta mostrada en UI y PDF |
+
+**Proveedores OpenAI-compatible testados:**
+- **OpenAI** — `LLM_BASE_URL=https://api.openai.com/v1` + `LLM_MODEL=gpt-4o-mini`
+- **OpenRouter** — `LLM_BASE_URL=https://openrouter.ai/api/v1` + `LLM_MODEL=anthropic/claude-3-haiku`
+- **Groq** — `LLM_BASE_URL=https://api.groq.com/openai/v1` + `LLM_MODEL=llama-3.3-70b-versatile`
+
+### Modo degradado (sin IA)
+
+Si NO configuras `LLM_API_KEY`, la app funciona pero:
+- Usa motor de reglas determinístico (no IA)
+- Muestra banner amarillo visible: *"Resultados generados por motor de reglas, sin IA"*
+- El PDF indica *"Motor de evaluación: Reglas determinísticas (sin IA)"*
+- Los hallazgos dicen *"Evaluación heurística... requiere evidencia documental"*
+
+**Nunca afirma usar IA cuando no la usa.** Esto es por diseño (honestidad sobre la capacidad real).
+
 ### Scripts disponibles
 
 ```bash
