@@ -18,6 +18,7 @@ import {
   ShieldAlert,
   Briefcase,
   ShoppingCart,
+  Atom,
   ChevronRight,
   ArrowRight,
   Globe,
@@ -54,6 +55,7 @@ const ICONS = {
   ShieldAlert,
   Briefcase,
   ShoppingCart,
+  Atom,
 } as const;
 
 type View = "home" | "menu";
