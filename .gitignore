@@ -63,3 +63,7 @@ server.log
 # Database files (SQLite local dev)
 /db/*.db
 /db/*.db-journal
+
+# ZCode Sites build artifacts (deployment stage)
+/.zcode-site/
+.zcode-site.json

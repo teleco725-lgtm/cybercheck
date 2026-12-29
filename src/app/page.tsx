@@ -19,6 +19,7 @@ import {
   Briefcase,
   ShoppingCart,
   Atom,
+  Network,
   ChevronRight,
   ArrowRight,
   Globe,
@@ -56,6 +57,7 @@ const ICONS = {
   Briefcase,
   ShoppingCart,
   Atom,
+  Network,
 } as const;
 
 type View = "home" | "menu";

@@ -28,7 +28,7 @@ CyberCheck es un dashboard interactivo que ejecuta auditorías de IA contextuali
 
 ## 📋 Catálogo de auditorías
 
-### 🌐 Internacional (7)
+### 🌐 Internacional (8)
 
 | Auditoría | Marco | Controles |
 |-----------|-------|-----------|
@@ -38,7 +38,8 @@ CyberCheck es un dashboard interactivo que ejecuta auditorías de IA contextuali
 | Responsible AI Audit | OECD + UNESCO | 7 |
 | ISO 42001 | ISO/IEC 42001:2023 | 8 |
 | Shadow AI / AI Usage Audit | SANS + NIST CSF adaptado | 8 |
-| PQC + Quantum Readiness 🆕 | NIST PQC (FIPS 203/204/205) + CNSA 2.0 + ENISA | 12 |
+| PQC + Quantum Readiness | NIST PQC (FIPS 203/204/205) + CNSA 2.0 + ENISA | 12 |
+| VPN + Acceso Remoto 🆕 | NIST SP 800-77 Rev1 + CIS Controls v8 + ISO 27001 | 12 |
 
 ### 🇨🇱 Nacional — Chile (8)
 
@@ -53,7 +54,7 @@ CyberCheck es un dashboard interactivo que ejecuta auditorías de IA contextuali
 | Ley 21.713 + IA | Ley 21.713 + Ley 20.393 + UAF Chile | 11 |
 | SERNAC + E-commerce + IA | Ley 19.496 + Ley 21.398 + Reglamento E-commerce | 12 |
 
-**Total: 136 controles auditables** con severidad, descripción, evidencia esperada y recomendación base.
+**Total: 148 controles auditables** con severidad, descripción, evidencia esperada y recomendación base.
 
 ---
 
